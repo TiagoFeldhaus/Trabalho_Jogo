@@ -1,0 +1,446 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: #1a1a2e;
+  color: #f0f0f0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 12px 12px;
+  overflow: hidden;
+}
+
+h1 {
+  margin-bottom: 4px;
+  font-size: 1.35rem;
+}
+
+.escondida {
+  display: none !important;
+}
+
+.tela-jogo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tela-titulo {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #152238;
+}
+
+.tela-titulo.saindo {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.titulo-ceu {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(255, 220, 120, 0.35), transparent 22%),
+    linear-gradient(#6fb7e8 0%, #9ed0f0 42%, #c8ec8f 78%);
+}
+
+.titulo-chao {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  min-height: 96px;
+  overflow: hidden;
+  background-color: #6b3e26;
+  background-image: url("sprites/chao.png");
+  background-repeat: repeat-x;
+  background-position: left top;
+  background-size: auto 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.titulo-conteudo {
+  position: relative;
+  z-index: 1;
+  width: min(640px, calc(100% - 32px));
+  padding: 28px 24px 24px;
+  text-align: center;
+  background: rgba(16, 16, 36, 0.82);
+  border: 4px solid #111;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.titulo-selo {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #2a2a48;
+  color: #ffe066;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.logo-jogo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 6px;
+  line-height: 0.85;
+}
+
+.logo-quiz,
+.logo-fight {
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.logo-quiz {
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+  color: #ffe066;
+  text-shadow: 3px 3px 0 #111;
+}
+
+.logo-fight {
+  font-size: clamp(2.8rem, 10vw, 5rem);
+  color: #ff6b6b;
+  text-shadow: 4px 4px 0 #111;
+}
+
+.titulo-subtitulo {
+  margin: 8px 0 18px;
+  color: #d5d5e6;
+}
+
+.titulo-bonecos {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.boneco {
+  width: 48px;
+  height: 70px;
+  border: none;
+  background: center bottom / contain no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.boneco::before,
+.boneco::after {
+  display: none;
+}
+
+.boneco-vermelho {
+  background-image: url("sprites/vermelho_base.png");
+  transform: rotate(-6deg);
+}
+
+.boneco-azul {
+  background-image: url("sprites/azul_base.png");
+  transform: rotate(6deg);
+}
+
+.versus {
+  font-weight: 900;
+  color: #ffd27a;
+  font-size: 1.4rem;
+  text-shadow: 2px 2px 0 #111;
+}
+
+.botao-comecar {
+  border: 4px solid #111;
+  border-radius: 14px;
+  padding: 12px 42px;
+  background: #ffe066;
+  color: #1a1a2e;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #b48a12;
+}
+
+.botao-comecar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #b48a12;
+}
+
+.botao-comecar:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #b48a12;
+}
+
+.titulo-controles {
+  margin-top: 18px;
+  list-style: none;
+  color: #c8c8d8;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.titulo-controles strong {
+  color: #fff;
+}
+
+.dica {
+  margin-bottom: 6px;
+  color: #c8c8d8;
+  text-align: center;
+  line-height: 1.4;
+  font-size: 0.92rem;
+}
+
+.status {
+  min-height: 1.2em;
+  margin-bottom: 8px;
+  color: #ffd27a;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+}
+
+.status.visivel {
+  opacity: 1;
+}
+
+.status.vencedor {
+  color: #7dffb3;
+  font-size: 1.05rem;
+}
+
+#jogo {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 280px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.35) 0 28px, transparent 30px),
+    radial-gradient(circle at 72% 12%, rgba(255, 255, 255, 0.28) 0 36px, transparent 38px),
+    linear-gradient(#7ec8e3 0%, #b8e986 78%);
+  border: 4px solid #111;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+#plataformas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.plataforma {
+  position: absolute;
+  background: linear-gradient(#8b5a2b 0 70%, #6b3e26 70%);
+  border: 3px solid #111;
+  border-radius: 8px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+}
+
+.plataforma::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: -7px;
+  height: 8px;
+  background: #3d7a2a;
+  border: 3px solid #111;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+
+#chao {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 56px;
+  overflow: hidden;
+  background-color: #6b3e26;
+  background-image: url("sprites/chao.png");
+  background-repeat: repeat-x;
+  background-position: left top;
+  background-size: auto 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.jogador {
+  position: absolute;
+  width: 48px;
+  height: 70px;
+  bottom: 56px;
+  border: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  transform-origin: center center;
+}
+
+.jogador.virado {
+  transform: scaleX(-1);
+}
+
+.jogador1 {
+  left: 80px;
+  background-image: url("sprites/vermelho_base.png");
+}
+
+.jogador1.atacando {
+  background-image: url("sprites/vermelho_ataque.png");
+}
+
+.jogador2 {
+  left: auto;
+  right: 80px;
+  background-image: url("sprites/azul_base.png");
+}
+
+.jogador2.atacando {
+  background-image: url("sprites/azul_ataque.png");
+}
+
+.jogador::before,
+.jogador::after {
+  display: none;
+}
+
+.soco {
+  position: absolute;
+  top: 24px;
+  left: 100%;
+  width: 46px;
+  height: 34px;
+  margin-left: -6px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  border: none;
+  border-radius: 0;
+  opacity: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  transform: scaleX(1);
+  transform-origin: center center;
+}
+
+.jogador1 .soco {
+  background-image: url("sprites/vermelho_soco.png");
+}
+
+.jogador2 .soco {
+  background-image: url("sprites/azul_soco.png");
+}
+
+.jogador.atacando .soco {
+  opacity: 1;
+}
+
+.jogador.morto {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease-out;
+}
+
+#placar {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.barra-dano {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 10px 8px;
+  border: 3px solid #111;
+  border-radius: 12px;
+  background: #12122a;
+}
+
+.dano-vermelho {
+  box-shadow: inset 0 0 0 3px #e74c3c;
+}
+
+.dano-azul {
+  box-shadow: inset 0 0 0 3px #3498db;
+}
+
+.nome-placar {
+  font-size: 0.85rem;
+  color: #c8c8d8;
+  margin-bottom: 2px;
+}
+
+.vidas {
+  min-height: 1.2em;
+  margin-bottom: 2px;
+  color: #ff6b81;
+  letter-spacing: 2px;
+  font-size: 1.05rem;
+}
+
+.vidas.sem-vidas {
+  color: #6a6a7a;
+}
+
+.porcentagem {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.porcentagem.baixo {
+  color: #f4f4f4;
+}
+
+.porcentagem.medio {
+  color: #ffe066;
+}
+
+.porcentagem.alto {
+  color: #ff9f43;
+}
+
+.porcentagem.critico {
+  color: #ff6b6b;
+}

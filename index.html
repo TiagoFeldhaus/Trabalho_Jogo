@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Fight</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="tela-titulo" class="tela-titulo">
+    <div class="titulo-ceu"></div>
+    <div class="titulo-chao"></div>
+
+    <div class="titulo-conteudo">
+      <p class="titulo-selo">2 jogadores • local</p>
+      <h1 class="logo-jogo">
+        <span class="logo-quiz">Quiz</span>
+        <span class="logo-fight">Fight</span>
+      </h1>
+      <p class="titulo-subtitulo">Acerte, empurre e mande o rival para fora da tela.</p>
+
+      <div class="titulo-bonecos" aria-hidden="true">
+        <div class="boneco boneco-vermelho"></div>
+        <div class="versus">VS</div>
+        <div class="boneco boneco-azul"></div>
+      </div>
+
+      <button id="botao-comecar" class="botao-comecar" type="button">
+        Começar
+      </button>
+
+      <ul class="titulo-controles">
+        <li><strong>Jogador 1</strong> — A / D andar · W pular · G socar</li>
+        <li><strong>Jogador 2</strong> — ← / → andar · ↑ pular · O socar</li>
+        <li>3 vidas · R recomeça a partida</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="tela-jogo" class="tela-jogo escondida">
+    <h1>Quiz Fight</h1>
+    <p class="dica">
+      Vermelho: A D W G · Azul: ← → ↑ O · R recomeça · Esc volta ao título
+    </p>
+    <p id="status" class="status"></p>
+
+    <div id="jogo">
+      <div id="plataformas"></div>
+      <div id="chao"></div>
+      <div id="jogador1" class="jogador jogador1">
+        <div class="soco"></div>
+      </div>
+      <div id="jogador2" class="jogador jogador2">
+        <div class="soco"></div>
+      </div>
+    </div>
+
+    <div id="placar">
+      <div class="barra-dano dano-vermelho">
+        <span class="nome-placar">Jogador 1</span>
+        <span id="vidas1" class="vidas">♥ ♥ ♥</span>
+        <span id="dano1" class="porcentagem baixo">0%</span>
+      </div>
+      <div class="barra-dano dano-azul">
+        <span class="nome-placar">Jogador 2</span>
+        <span id="vidas2" class="vidas">♥ ♥ ♥</span>
+        <span id="dano2" class="porcentagem baixo">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="fisica.js"></script>
+  <script src="titulo.js"></script>
+</body>
+</html>
